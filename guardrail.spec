@@ -18,12 +18,14 @@ except ImportError as exc:
 block_cipher = None
 
 app_script = "guardrail_V8.5.py"
+app_icon = os.path.join(SPECPATH, "assets", "guardrail.ico")
 
 a = Analysis(
     [app_script],
     pathex=[os.path.abspath(".")],
     binaries=[],
     datas=[
+        (app_icon, "assets"),
         ("gr manual.pdf", "."),
         ("GR-4.pdf", "."),
         ("GR-4a.pdf", "."),
@@ -60,7 +62,7 @@ exe = EXE(
     [],
     name="guardrail-" + runpy.run_path(os.path.join(SPECPATH, "guardrail_design.py"))["APP_VERSION"].lower(),
     debug=False,
-    icon=os.path.join(SPECPATH, "assets", "guardrail.ico"),
+    icon=app_icon,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,

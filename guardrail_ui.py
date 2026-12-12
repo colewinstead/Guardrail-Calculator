@@ -20,6 +20,7 @@ from guardrail_engine import create_snapshot, resolve_clear_zone
 from guardrail_parsing import parse_number as _first_number
 from guardrail_presentation import _safe_filename
 from guardrail_report import report_payload
+from guardrail_resources import resource_path
 from guardrail_pdf_files import write_report, appendix_manifest
 from guardrail_drawing import drawing_inputs, standalone_placement
 
@@ -53,6 +54,8 @@ def ui_main():
     }
 
     root = tk.Tk()
+    if root.tk.call("tk", "windowingsystem") == "win32":
+        root.iconbitmap(default=resource_path("assets/guardrail.ico"))
     root.title(f"Guardrail Length-of-Need Calculator {APP_VERSION}")
     root.geometry("1040x850")
     root.minsize(900, 700)
