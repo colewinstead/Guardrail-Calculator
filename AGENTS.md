@@ -58,3 +58,17 @@ Recent commits use short, descriptive action phrases, such as `Remove generated 
 `build/`, `dist/`, and Python bytecode are ignored. Publish Windows executables through GitHub Releases and keep the README download link current. Commit example exports only when they provide useful, reviewed documentation.
 
 GitHub Actions requires `Version policy` and `Windows tests and executable` before merging into `main`. Every PR runs these checks, including documentation-only PRs. A push to `main` publishes `guardrail-<tag>.exe` (for example, `guardrail-v8.5.3.exe`) only when `APP_VERSION` increased from the previous `main` revision and both checks pass. The workflow creates the corresponding lowercase `vMAJOR.MINOR.PATCH` tag and GitHub release automatically; do not push release tags manually or overwrite published versions.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked in GitHub Issues for `colewinstead/Guardrail-Calculator`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the five default triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Use the single-context layout with a root glossary and repository-wide ADRs. See `docs/agents/domain.md`.
